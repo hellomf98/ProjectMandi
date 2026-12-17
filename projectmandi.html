@@ -1,0 +1,1249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ProjectMandi – Turn Your Projects Into Profit</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --blue-900: #0a1628;
+  --blue-800: #0f2044;
+  --blue-700: #1a3a6e;
+  --blue-600: #1e4db7;
+  --blue-500: #2563eb;
+  --blue-400: #3b82f6;
+  --blue-300: #60a5fa;
+  --blue-100: #dbeafe;
+  --blue-50:  #eff6ff;
+  --accent:   #f59e0b;
+  --accent2:  #10b981;
+  --white:    #ffffff;
+  --gray-50:  #f8fafc;
+  --gray-100: #f1f5f9;
+  --gray-200: #e2e8f0;
+  --gray-400: #94a3b8;
+  --gray-500: #64748b;
+  --gray-700: #334155;
+  --gray-900: #0f172a;
+  --radius:   14px;
+  --shadow-sm: 0 2px 8px rgba(37,99,235,.08);
+  --shadow-md: 0 8px 32px rgba(37,99,235,.12);
+  --shadow-lg: 0 20px 60px rgba(37,99,235,.18);
+  --transition: .22s cubic-bezier(.4,0,.2,1);
+}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--white);color:var(--gray-900);overflow-x:hidden}
+
+/* ───── UTILITY ───── */
+.container{max-width:1180px;margin:0 auto;padding:0 24px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 24px;border-radius:50px;font-family:'Syne',sans-serif;font-weight:600;font-size:.92rem;cursor:pointer;border:none;transition:all var(--transition);text-decoration:none}
+.btn-primary{background:var(--blue-500);color:#fff;box-shadow:0 4px 16px rgba(37,99,235,.35)}
+.btn-primary:hover{background:var(--blue-600);transform:translateY(-2px);box-shadow:0 8px 24px rgba(37,99,235,.45)}
+.btn-outline{background:transparent;color:var(--blue-500);border:2px solid var(--blue-400)}
+.btn-outline:hover{background:var(--blue-50);transform:translateY(-2px)}
+.btn-ghost{background:rgba(255,255,255,.12);color:#fff;border:1.5px solid rgba(255,255,255,.25)}
+.btn-ghost:hover{background:rgba(255,255,255,.2)}
+.btn-accent{background:var(--accent);color:#fff;box-shadow:0 4px 16px rgba(245,158,11,.35)}
+.btn-accent:hover{background:#d97706;transform:translateY(-2px)}
+.tag{display:inline-block;padding:4px 12px;border-radius:50px;font-size:.75rem;font-weight:600;letter-spacing:.04em}
+.tag-blue{background:var(--blue-100);color:var(--blue-600)}
+.tag-green{background:#d1fae5;color:#065f46}
+.tag-amber{background:#fef3c7;color:#92400e}
+.section-label{font-family:'Syne',sans-serif;font-size:.78rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--blue-500);margin-bottom:12px}
+.section-title{font-family:'Syne',sans-serif;font-size:clamp(1.6rem,3vw,2.2rem);font-weight:800;line-height:1.15;color:var(--gray-900)}
+.section-title span{color:var(--blue-500)}
+.badge{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:50px;font-size:.72rem;font-weight:700;background:var(--blue-500);color:#fff}
+.badge.amber{background:var(--accent)}
+.badge.green{background:var(--accent2)}
+
+/* ───── NAVBAR ───── */
+nav{position:fixed;top:0;left:0;right:0;z-index:1000;padding:0;transition:all var(--transition)}
+nav.scrolled{background:rgba(255,255,255,.96);backdrop-filter:blur(16px);box-shadow:0 2px 20px rgba(0,0,0,.08)}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;height:68px}
+.logo{font-family:'Syne',sans-serif;font-size:1.5rem;font-weight:800;color:var(--white);text-decoration:none;display:flex;align-items:center;gap:8px;transition:color var(--transition)}
+nav.scrolled .logo{color:var(--blue-600)}
+.logo-icon{width:34px;height:34px;background:var(--blue-500);border-radius:10px;display:grid;place-items:center;font-size:.9rem;color:#fff;flex-shrink:0}
+nav.scrolled .logo-icon{background:var(--blue-500)}
+.nav-links{display:flex;align-items:center;gap:28px;list-style:none}
+.nav-links a{font-size:.9rem;font-weight:500;color:rgba(255,255,255,.85);text-decoration:none;transition:color var(--transition)}
+nav.scrolled .nav-links a{color:var(--gray-700)}
+.nav-links a:hover{color:#fff}
+nav.scrolled .nav-links a:hover{color:var(--blue-500)}
+.nav-actions{display:flex;align-items:center;gap:10px}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px}
+.hamburger span{display:block;width:22px;height:2px;background:#fff;border-radius:2px;transition:all var(--transition)}
+nav.scrolled .hamburger span{background:var(--gray-700)}
+@media(max-width:768px){
+  .nav-links,.nav-actions .btn:not(:last-child){display:none}
+  .hamburger{display:flex}
+}
+
+/* ───── HERO ───── */
+.hero{min-height:100vh;background:linear-gradient(135deg,var(--blue-900) 0%,var(--blue-700) 55%,#1e40af 100%);position:relative;overflow:hidden;display:flex;align-items:center;padding-top:68px}
+.hero-bg{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.hero-blob{position:absolute;border-radius:50%;filter:blur(80px);opacity:.25}
+.blob1{width:600px;height:600px;background:var(--blue-400);top:-200px;right:-100px;animation:float 8s ease-in-out infinite}
+.blob2{width:400px;height:400px;background:#818cf8;bottom:-100px;left:-100px;animation:float 10s ease-in-out infinite reverse}
+.blob3{width:300px;height:300px;background:var(--accent);top:40%;left:35%;animation:float 7s ease-in-out infinite 2s}
+@keyframes float{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-30px) scale(1.05)}}
+.hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:50px 50px;pointer-events:none}
+.hero-content{position:relative;z-index:2;padding:80px 0 60px}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:50px;padding:6px 16px;margin-bottom:28px;animation:fadeUp .6s ease both}
+.hero-eyebrow span{font-size:.82rem;color:rgba(255,255,255,.9);font-weight:500}
+.hero-eyebrow .dot{width:7px;height:7px;background:var(--accent);border-radius:50%;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.6;transform:scale(.8)}}
+.hero-title{font-family:'Syne',sans-serif;font-size:clamp(2.4rem,5.5vw,4.2rem);font-weight:800;line-height:1.1;color:#fff;margin-bottom:16px;animation:fadeUp .7s ease .1s both}
+.hero-title .gradient-text{background:linear-gradient(135deg,#fbbf24,#f59e0b);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero-taglines{display:flex;flex-direction:column;gap:8px;margin-bottom:32px;animation:fadeUp .7s ease .2s both}
+.hero-tagline{font-size:1.05rem;color:rgba(255,255,255,.75);font-weight:400;display:flex;align-items:center;gap:10px}
+.hero-tagline::before{content:'→';color:var(--accent);font-weight:700}
+.hero-search{display:flex;gap:0;background:rgba(255,255,255,.1);border:1.5px solid rgba(255,255,255,.2);border-radius:60px;padding:6px 6px 6px 20px;backdrop-filter:blur(10px);margin-bottom:36px;animation:fadeUp .7s ease .3s both;max-width:560px}
+.hero-search input{flex:1;background:transparent;border:none;outline:none;color:#fff;font-size:.95rem;font-family:'DM Sans',sans-serif}
+.hero-search input::placeholder{color:rgba(255,255,255,.5)}
+.hero-search button{background:var(--blue-400);border:none;padding:10px 22px;border-radius:50px;color:#fff;font-weight:600;font-size:.88rem;cursor:pointer;transition:background var(--transition);white-space:nowrap}
+.hero-search button:hover{background:var(--blue-300)}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:60px;animation:fadeUp .7s ease .4s both}
+.hero-stats{display:flex;flex-wrap:wrap;gap:32px;animation:fadeUp .7s ease .5s both}
+.hero-stat{text-align:left}
+.hero-stat .number{font-family:'Syne',sans-serif;font-size:1.8rem;font-weight:800;color:#fff}
+.hero-stat .label{font-size:.8rem;color:rgba(255,255,255,.6)}
+.hero-visual{position:relative;animation:fadeUp .9s ease .3s both}
+.hero-card-stack{position:relative;height:420px}
+.hero-card{position:absolute;background:rgba(255,255,255,.1);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,.15);border-radius:var(--radius);padding:20px;color:#fff}
+.hc-main{width:300px;top:0;right:0;box-shadow:0 20px 60px rgba(0,0,0,.3)}
+.hc-back1{width:280px;top:20px;right:-15px;z-index:-1;opacity:.7;transform:rotate(3deg)}
+.hc-back2{width:260px;top:40px;right:-25px;z-index:-2;opacity:.4;transform:rotate(6deg)}
+.hc-tag{font-size:.7rem;font-weight:600;background:var(--accent);color:#fff;padding:2px 10px;border-radius:50px;display:inline-block;margin-bottom:10px}
+.hc-title{font-family:'Syne',sans-serif;font-weight:700;font-size:1rem;margin-bottom:4px}
+.hc-sub{font-size:.78rem;opacity:.7;margin-bottom:14px}
+.hc-price{font-family:'Syne',sans-serif;font-size:1.4rem;font-weight:800;color:var(--accent)}
+.hc-actions{display:flex;gap:8px;margin-top:14px}
+.hc-btn{flex:1;padding:8px;border-radius:8px;border:none;font-weight:600;font-size:.78rem;cursor:pointer;text-align:center}
+.hc-btn-buy{background:var(--blue-400);color:#fff}
+.hc-btn-save{background:rgba(255,255,255,.15);color:#fff}
+.hc-stars{color:var(--accent);font-size:.85rem;margin-bottom:6px}
+.floating-chip{position:absolute;background:rgba(255,255,255,.95);border-radius:50px;padding:8px 14px;display:flex;align-items:center;gap:8px;font-size:.78rem;font-weight:600;color:var(--gray-700);box-shadow:var(--shadow-md);z-index:3}
+.chip1{top:-20px;left:-40px;animation:chipFloat 6s ease-in-out infinite}
+.chip2{bottom:60px;left:-60px;animation:chipFloat 7s ease-in-out infinite 1s}
+.chip3{top:50%;right:-50px;transform:translateY(-50%);animation:chipFloat 5s ease-in-out infinite 2s}
+@keyframes chipFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.chip-icon{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:.8rem}
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+
+/* ───── CATEGORIES ───── */
+.categories{padding:80px 0;background:var(--gray-50)}
+.cat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:16px;margin-top:40px}
+.cat-card{background:#fff;border-radius:var(--radius);padding:24px 16px;text-align:center;cursor:pointer;border:2px solid transparent;transition:all var(--transition);box-shadow:var(--shadow-sm)}
+.cat-card:hover{border-color:var(--blue-400);transform:translateY(-4px);box-shadow:var(--shadow-md)}
+.cat-icon{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;font-size:1.5rem;margin:0 auto 12px}
+.cat-name{font-family:'Syne',sans-serif;font-weight:700;font-size:.88rem;color:var(--gray-900);margin-bottom:4px}
+.cat-count{font-size:.76rem;color:var(--gray-400)}
+
+/* ───── PROJECTS GRID ───── */
+.projects-section{padding:80px 0}
+.section-header{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:40px;flex-wrap:gap}
+.filter-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:32px}
+.filter-tab{padding:8px 18px;border-radius:50px;font-size:.85rem;font-weight:600;cursor:pointer;border:1.5px solid var(--gray-200);background:#fff;color:var(--gray-500);transition:all var(--transition)}
+.filter-tab.active,.filter-tab:hover{background:var(--blue-500);color:#fff;border-color:var(--blue-500)}
+.projects-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:24px}
+.project-card{background:#fff;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow-sm);border:1px solid var(--gray-100);transition:all var(--transition);cursor:pointer;position:relative}
+.project-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg);border-color:var(--blue-200)}
+.project-card:hover .card-cta{opacity:1;transform:translateY(0)}
+.card-image{height:160px;position:relative;overflow:hidden}
+.card-image-bg{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:3rem}
+.card-badges{position:absolute;top:12px;left:12px;display:flex;gap:6px}
+.card-wish{position:absolute;top:12px;right:12px;width:32px;height:32px;background:rgba(255,255,255,.9);border-radius:50%;display:grid;place-items:center;font-size:.9rem;cursor:pointer;transition:all var(--transition);border:none}
+.card-wish:hover{transform:scale(1.15);background:#fff}
+.card-body{padding:18px}
+.card-meta{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.card-category{font-size:.72rem;font-weight:600;color:var(--blue-500);text-transform:uppercase;letter-spacing:.06em}
+.card-stars{display:flex;align-items:center;gap:4px;font-size:.76rem;color:var(--gray-500)}
+.card-stars span{color:var(--accent)}
+.card-title{font-family:'Syne',sans-serif;font-weight:700;font-size:1rem;color:var(--gray-900);margin-bottom:6px;line-height:1.3}
+.card-desc{font-size:.82rem;color:var(--gray-500);line-height:1.5;margin-bottom:14px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.card-tech{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:14px}
+.tech-pill{background:var(--blue-50);color:var(--blue-600);font-size:.7rem;font-weight:600;padding:3px 9px;border-radius:50px}
+.card-footer{display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--gray-100);padding-top:14px}
+.card-seller{display:flex;align-items:center;gap:8px;font-size:.8rem;color:var(--gray-500)}
+.seller-avatar{width:26px;height:26px;border-radius:50%;background:linear-gradient(135deg,var(--blue-400),var(--blue-600));display:grid;place-items:center;font-size:.65rem;color:#fff;font-weight:700;flex-shrink:0}
+.card-price{font-family:'Syne',sans-serif;font-weight:800;font-size:1.1rem;color:var(--blue-600)}
+.card-cta{position:absolute;bottom:0;left:0;right:0;background:linear-gradient(to top,rgba(37,99,235,.97),rgba(37,99,235,.85));padding:16px;display:flex;gap:8px;opacity:0;transform:translateY(8px);transition:all var(--transition)}
+.card-cta button{flex:1;padding:10px;border-radius:8px;border:none;font-weight:600;font-size:.82rem;cursor:pointer;transition:all var(--transition)}
+.cta-buy{background:#fff;color:var(--blue-600)}
+.cta-buy:hover{background:var(--blue-50)}
+.cta-preview{background:rgba(255,255,255,.15);color:#fff;border:1px solid rgba(255,255,255,.3)!important}
+.cta-preview:hover{background:rgba(255,255,255,.25)}
+
+/* ───── LEADERBOARD ───── */
+.leaderboard-section{padding:80px 0;background:var(--blue-900);position:relative;overflow:hidden}
+.leaderboard-section::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")}
+.leaders-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px;margin-top:40px}
+.leader-card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:var(--radius);padding:24px;text-align:center;transition:all var(--transition);position:relative;overflow:hidden}
+.leader-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px}
+.leader-card.gold::before{background:linear-gradient(90deg,#fbbf24,#f59e0b)}
+.leader-card.silver::before{background:linear-gradient(90deg,#94a3b8,#cbd5e1)}
+.leader-card.bronze::before{background:linear-gradient(90deg,#d97706,#b45309)}
+.leader-card:hover{background:rgba(255,255,255,.1);transform:translateY(-4px)}
+.leader-rank{font-family:'Syne',sans-serif;font-size:1.5rem;font-weight:800;margin-bottom:12px}
+.rank-1{color:#fbbf24}.rank-2{color:#94a3b8}.rank-3{color:#d97706}.rank-other{color:rgba(255,255,255,.4)}
+.leader-avatar{width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,var(--blue-400),#818cf8);display:grid;place-items:center;font-size:1.3rem;margin:0 auto 12px;border:3px solid rgba(255,255,255,.15)}
+.leader-name{font-family:'Syne',sans-serif;font-weight:700;color:#fff;font-size:.95rem;margin-bottom:4px}
+.leader-college{font-size:.75rem;color:rgba(255,255,255,.5);margin-bottom:12px}
+.leader-stats{display:flex;justify-content:center;gap:16px}
+.l-stat{text-align:center}
+.l-stat .val{font-family:'Syne',sans-serif;font-weight:700;color:#fff;font-size:.95rem}
+.l-stat .key{font-size:.68rem;color:rgba(255,255,255,.45);text-transform:uppercase;letter-spacing:.06em}
+
+/* ───── HOW IT WORKS ───── */
+.how-section{padding:80px 0;background:var(--gray-50)}
+.steps-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px;margin-top:48px}
+.step-card{background:#fff;border-radius:var(--radius);padding:32px 24px;border:1px solid var(--gray-100);transition:all var(--transition);position:relative}
+.step-card:hover{box-shadow:var(--shadow-md);border-color:var(--blue-200)}
+.step-number{font-family:'Syne',sans-serif;font-size:3rem;font-weight:800;color:var(--blue-100);position:absolute;top:16px;right:20px;line-height:1}
+.step-icon{width:50px;height:50px;border-radius:14px;background:var(--blue-50);display:grid;place-items:center;font-size:1.4rem;margin-bottom:16px}
+.step-title{font-family:'Syne',sans-serif;font-weight:700;font-size:1rem;color:var(--gray-900);margin-bottom:8px}
+.step-desc{font-size:.85rem;color:var(--gray-500);line-height:1.6}
+
+/* ───── MODALS ───── */
+.modal-overlay{position:fixed;inset:0;background:rgba(15,23,42,.6);z-index:2000;display:flex;align-items:center;justify-content:center;padding:20px;opacity:0;pointer-events:none;transition:opacity var(--transition);backdrop-filter:blur(4px)}
+.modal-overlay.active{opacity:1;pointer-events:all}
+.modal{background:#fff;border-radius:20px;width:100%;max-width:480px;max-height:90vh;overflow-y:auto;transform:scale(.95) translateY(20px);transition:transform .3s cubic-bezier(.4,0,.2,1);box-shadow:0 40px 100px rgba(0,0,0,.25)}
+.modal-overlay.active .modal{transform:scale(1) translateY(0)}
+.modal-header{padding:28px 28px 0;display:flex;align-items:center;justify-content:space-between}
+.modal-title{font-family:'Syne',sans-serif;font-size:1.4rem;font-weight:800;color:var(--gray-900)}
+.modal-close{width:36px;height:36px;border-radius:50%;background:var(--gray-100);border:none;cursor:pointer;font-size:1rem;display:grid;place-items:center;transition:background var(--transition)}
+.modal-close:hover{background:var(--gray-200)}
+.modal-body{padding:24px 28px 28px}
+.role-tabs{display:flex;gap:8px;margin-bottom:24px;background:var(--gray-100);border-radius:10px;padding:4px}
+.role-tab{flex:1;padding:9px;border-radius:8px;border:none;font-weight:600;font-size:.85rem;cursor:pointer;background:transparent;color:var(--gray-500);transition:all var(--transition)}
+.role-tab.active{background:#fff;color:var(--blue-600);box-shadow:var(--shadow-sm)}
+.form-group{margin-bottom:16px}
+.form-label{display:block;font-size:.83rem;font-weight:600;color:var(--gray-700);margin-bottom:6px}
+.form-input{width:100%;padding:11px 14px;border:1.5px solid var(--gray-200);border-radius:10px;font-size:.9rem;font-family:'DM Sans',sans-serif;outline:none;transition:border-color var(--transition);background:#fff;color:var(--gray-900)}
+.form-input:focus{border-color:var(--blue-400);box-shadow:0 0 0 3px rgba(37,99,235,.1)}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.auth-switch{text-align:center;margin-top:16px;font-size:.84rem;color:var(--gray-500)}
+.auth-switch a{color:var(--blue-500);font-weight:600;cursor:pointer;text-decoration:none}
+.divider{display:flex;align-items:center;gap:12px;margin:16px 0;color:var(--gray-400);font-size:.8rem}
+.divider::before,.divider::after{content:'';flex:1;height:1px;background:var(--gray-200)}
+
+/* ───── DASHBOARD ───── */
+.dashboard-section{padding:80px 0;display:none}
+.dashboard-section.active{display:block}
+.dash-header{background:linear-gradient(135deg,var(--blue-800),var(--blue-600));border-radius:20px;padding:32px;margin-bottom:28px;color:#fff;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px}
+.dash-welcome{font-family:'Syne',sans-serif}
+.dash-welcome h2{font-size:1.6rem;font-weight:800;margin-bottom:4px}
+.dash-welcome p{opacity:.8;font-size:.9rem}
+.dash-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px;margin-bottom:28px}
+.kpi-card{background:#fff;border-radius:var(--radius);padding:20px;border:1px solid var(--gray-100);display:flex;align-items:center;gap:14px}
+.kpi-icon{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-size:1.2rem;flex-shrink:0}
+.kpi-info .val{font-family:'Syne',sans-serif;font-size:1.4rem;font-weight:800;color:var(--gray-900)}
+.kpi-info .key{font-size:.75rem;color:var(--gray-400);text-transform:uppercase;letter-spacing:.05em}
+.dash-grid{display:grid;grid-template-columns:2fr 1fr;gap:24px}
+.dash-card{background:#fff;border-radius:var(--radius);border:1px solid var(--gray-100);overflow:hidden}
+.dash-card-header{padding:18px 20px;border-bottom:1px solid var(--gray-100);font-family:'Syne',sans-serif;font-weight:700;color:var(--gray-900);display:flex;align-items:center;justify-content:space-between}
+.dash-card-body{padding:20px}
+.upload-form{display:grid;gap:16px}
+.file-drop{border:2px dashed var(--gray-200);border-radius:12px;padding:32px;text-align:center;cursor:pointer;transition:all var(--transition)}
+.file-drop:hover,.file-drop.dragover{border-color:var(--blue-400);background:var(--blue-50)}
+.file-drop .drop-icon{font-size:2rem;margin-bottom:8px}
+.file-drop .drop-text{font-size:.85rem;color:var(--gray-500)}
+.file-drop .drop-hint{font-size:.75rem;color:var(--gray-400);margin-top:4px}
+
+/* ───── PROJECT DETAIL ───── */
+.detail-section{padding:80px 0;display:none}
+.detail-section.active{display:block}
+.detail-grid{display:grid;grid-template-columns:1.8fr 1fr;gap:32px;align-items:start}
+.detail-preview{background:var(--gray-50);border-radius:20px;height:360px;display:flex;align-items:center;justify-content:center;font-size:5rem;margin-bottom:20px;border:1px solid var(--gray-200)}
+.detail-info h1{font-family:'Syne',sans-serif;font-size:1.8rem;font-weight:800;color:var(--gray-900);margin-bottom:12px;line-height:1.2}
+.detail-meta{display:flex;flex-wrap:wrap;gap:16px;margin-bottom:20px;font-size:.85rem;color:var(--gray-500)}
+.detail-meta span{display:flex;align-items:center;gap:6px}
+.detail-desc{color:var(--gray-600);line-height:1.7;margin-bottom:20px}
+.detail-tech{margin-bottom:20px}
+.detail-tech h3{font-family:'Syne',sans-serif;font-weight:700;font-size:.9rem;color:var(--gray-700);margin-bottom:10px}
+.review-card{background:var(--gray-50);border-radius:12px;padding:16px;margin-bottom:12px}
+.review-card .reviewer{font-weight:600;font-size:.88rem;margin-bottom:4px}
+.review-card .review-text{font-size:.83rem;color:var(--gray-600);line-height:1.5}
+.purchase-box{background:#fff;border-radius:20px;border:1px solid var(--gray-200);padding:28px;position:sticky;top:88px;box-shadow:var(--shadow-md)}
+.purchase-box .price{font-family:'Syne',sans-serif;font-size:2.2rem;font-weight:800;color:var(--blue-600);margin-bottom:4px}
+.purchase-box .original-price{font-size:.9rem;color:var(--gray-400);text-decoration:line-through;margin-bottom:16px}
+.purchase-features{list-style:none;margin-bottom:20px}
+.purchase-features li{display:flex;align-items:center;gap:10px;font-size:.85rem;color:var(--gray-600);padding:6px 0}
+.purchase-features li::before{content:'✓';color:var(--accent2);font-weight:700;font-size:.9rem}
+.disclaimer{background:#fef3c7;border:1px solid #fde68a;border-radius:10px;padding:12px 14px;font-size:.78rem;color:#92400e;line-height:1.5;margin-top:16px}
+.disclaimer strong{display:block;margin-bottom:4px}
+
+/* ───── BROWSE ───── */
+.browse-section{padding:100px 0 80px;display:none}
+.browse-section.active{display:block}
+.browse-header{background:linear-gradient(135deg,var(--blue-800),var(--blue-600));border-radius:20px;padding:40px;margin-bottom:32px;color:#fff}
+.browse-header h1{font-family:'Syne',sans-serif;font-size:2rem;font-weight:800;margin-bottom:8px}
+.browse-search{display:flex;gap:0;background:rgba(255,255,255,.15);border:1.5px solid rgba(255,255,255,.25);border-radius:50px;padding:5px 5px 5px 18px;margin-top:20px;max-width:500px}
+.browse-search input{flex:1;background:transparent;border:none;outline:none;color:#fff;font-size:.92rem}
+.browse-search input::placeholder{color:rgba(255,255,255,.55)}
+.browse-search button{background:#fff;border:none;padding:9px 20px;border-radius:50px;color:var(--blue-600);font-weight:700;font-size:.85rem;cursor:pointer}
+.browse-layout{display:grid;grid-template-columns:220px 1fr;gap:28px}
+.sidebar{position:sticky;top:88px;height:fit-content}
+.sidebar-card{background:#fff;border-radius:var(--radius);border:1px solid var(--gray-100);overflow:hidden;margin-bottom:16px}
+.sidebar-title{padding:14px 16px;border-bottom:1px solid var(--gray-100);font-family:'Syne',sans-serif;font-weight:700;font-size:.88rem;color:var(--gray-700)}
+.sidebar-body{padding:14px 16px}
+.filter-option{display:flex;align-items:center;gap:10px;padding:6px 0;cursor:pointer;font-size:.84rem;color:var(--gray-600)}
+.filter-option input[type=checkbox]{accent-color:var(--blue-500);width:15px;height:15px}
+.price-range{display:flex;align-items:center;gap:8px;font-size:.82rem;color:var(--gray-500)}
+.price-range input[type=range]{flex:1;accent-color:var(--blue-500)}
+@media(max-width:768px){.browse-layout{grid-template-columns:1fr}.sidebar{display:none}.detail-grid{grid-template-columns:1fr}.dash-grid{grid-template-columns:1fr}}
+
+/* ───── FOOTER ───── */
+footer{background:var(--blue-900);color:rgba(255,255,255,.7);padding:60px 0 24px}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;margin-bottom:40px}
+.footer-brand .logo{color:#fff;margin-bottom:12px;display:inline-flex}
+.footer-brand p{font-size:.85rem;line-height:1.7;max-width:260px}
+.footer-col h4{font-family:'Syne',sans-serif;font-weight:700;color:#fff;margin-bottom:16px;font-size:.9rem}
+.footer-col ul{list-style:none}
+.footer-col ul li{margin-bottom:8px}
+.footer-col ul li a{color:rgba(255,255,255,.6);text-decoration:none;font-size:.85rem;transition:color var(--transition)}
+.footer-col ul li a:hover{color:#fff}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.1);padding-top:24px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:.8rem}
+.footer-disclaimer{text-align:center;max-width:700px;margin:0 auto 24px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:10px;padding:14px 20px;font-size:.8rem;line-height:1.6}
+.footer-disclaimer strong{color:var(--accent);display:block;margin-bottom:4px}
+@media(max-width:768px){.footer-grid{grid-template-columns:1fr 1fr}}
+
+/* ───── TOAST ───── */
+.toast{position:fixed;bottom:24px;right:24px;background:var(--gray-900);color:#fff;padding:12px 20px;border-radius:12px;font-size:.88rem;font-weight:500;z-index:9999;transform:translateY(80px);opacity:0;transition:all .3s cubic-bezier(.4,0,.2,1);display:flex;align-items:center;gap:10px;max-width:320px}
+.toast.show{transform:translateY(0);opacity:1}
+.toast.success{background:var(--accent2)}
+.toast.error{background:#ef4444}
+
+/* ───── SCROLL ANIMATIONS ───── */
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .6s ease,transform .6s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+
+/* ───── NAV MOBILE ───── */
+.mobile-menu{position:fixed;inset:0;background:var(--blue-900);z-index:1500;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;opacity:0;pointer-events:none;transition:opacity var(--transition)}
+.mobile-menu.open{opacity:1;pointer-events:all}
+.mobile-menu a{font-family:'Syne',sans-serif;font-size:1.5rem;font-weight:700;color:rgba(255,255,255,.85);text-decoration:none}
+.mobile-menu a:hover{color:#fff}
+.mobile-close{position:absolute;top:20px;right:24px;background:rgba(255,255,255,.1);border:none;color:#fff;width:40px;height:40px;border-radius:50%;font-size:1.1rem;cursor:pointer;display:grid;place-items:center}
+
+/* ───── TRENDING ───── */
+.trending-badge{display:inline-flex;align-items:center;gap:6px;background:linear-gradient(135deg,#f59e0b,#d97706);color:#fff;font-size:.7rem;font-weight:700;padding:3px 10px;border-radius:50px;letter-spacing:.04em}
+</style>
+</head>
+<body>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <button class="mobile-close" onclick="closeMobile()">✕</button>
+  <a href="#" onclick="showPage('home');closeMobile()">Home</a>
+  <a href="#" onclick="showPage('browse');closeMobile()">Browse Projects</a>
+  <a href="#" onclick="showPage('sellerDash');closeMobile()">Sell</a>
+  <a href="#" onclick="openModal('loginModal');closeMobile()">Login</a>
+  <a href="#" onclick="openModal('signupModal');closeMobile()">Sign Up</a>
+</div>
+
+<!-- NAV -->
+<nav id="navbar">
+  <div class="container nav-inner">
+    <a class="logo" href="#" onclick="showPage('home')">
+      <div class="logo-icon">📦</div>
+      ProjectMandi
+    </a>
+    <ul class="nav-links">
+      <li><a href="#" onclick="showPage('home')">Home</a></li>
+      <li><a href="#" onclick="showPage('browse')">Browse</a></li>
+      <li><a href="#" onclick="showPage('sellerDash')">Sell</a></li>
+      <li><a href="#categories">Categories</a></li>
+      <li><a href="#leaderboard">Leaderboard</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="btn btn-ghost" onclick="openModal('loginModal')">Login</button>
+      <button class="btn btn-accent" onclick="openModal('signupModal')">Get Started</button>
+    </div>
+    <div class="hamburger" onclick="openMobile()"><span></span><span></span><span></span></div>
+  </div>
+</nav>
+
+<!-- ============================================================
+     HOME PAGE
+============================================================ -->
+<div id="home">
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg">
+    <div class="hero-blob blob1"></div>
+    <div class="hero-blob blob2"></div>
+    <div class="hero-blob blob3"></div>
+    <div class="hero-grid"></div>
+  </div>
+  <div class="container" style="width:100%">
+    <div style="display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center" class="hero-inner">
+      <div class="hero-content">
+        <div class="hero-eyebrow">
+          <div class="dot"></div>
+          <span>🎓 India's #1 Student Project Marketplace</span>
+        </div>
+        <h1 class="hero-title">Turn your projects into <span class="gradient-text">profit.</span></h1>
+        <div class="hero-taglines">
+          <p class="hero-tagline">Sell. Learn. Earn.</p>
+          <p class="hero-tagline">Why let your project sit unused? Sell it and earn.</p>
+        </div>
+        <div class="hero-search">
+          <input type="text" id="heroSearch" placeholder="Search projects: React, ML, Java, DBMS…" onkeydown="if(event.key==='Enter')doSearch()">
+          <button onclick="doSearch()">🔍 Search</button>
+        </div>
+        <div class="hero-actions">
+          <button class="btn btn-accent" onclick="showPage('browse')">Browse Projects →</button>
+          <button class="btn btn-ghost" onclick="openModal('signupModal')">Start Selling</button>
+        </div>
+        <div class="hero-stats">
+          <div class="hero-stat"><div class="number">4,200+</div><div class="label">Projects Uploaded</div></div>
+          <div class="hero-stat"><div class="number">18K+</div><div class="label">Students Enrolled</div></div>
+          <div class="hero-stat"><div class="number">₹52L+</div><div class="label">Total Earnings</div></div>
+        </div>
+      </div>
+      <div class="hero-visual" style="position:relative;padding:20px">
+        <div class="hero-card-stack">
+          <div class="hero-card hc-back2"></div>
+          <div class="hero-card hc-back1"></div>
+          <div class="hero-card hc-main">
+            <div class="hc-tag">⚡ Trending</div>
+            <div class="hc-stars">★★★★★</div>
+            <div class="hc-title">E-commerce Full Stack App</div>
+            <div class="hc-sub">React + Node.js + MongoDB • 2024</div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px">
+              <span style="background:rgba(255,255,255,.15);color:#fff;font-size:.7rem;padding:2px 8px;border-radius:50px">React</span>
+              <span style="background:rgba(255,255,255,.15);color:#fff;font-size:.7rem;padding:2px 8px;border-radius:50px">Node.js</span>
+              <span style="background:rgba(255,255,255,.15);color:#fff;font-size:.7rem;padding:2px 8px;border-radius:50px">MongoDB</span>
+            </div>
+            <div class="hc-price">₹349</div>
+            <div class="hc-actions">
+              <button class="hc-btn hc-btn-buy" onclick="openModal('loginModal')">Buy Now</button>
+              <button class="hc-btn hc-btn-save">♡ Save</button>
+            </div>
+          </div>
+          <div class="floating-chip chip1"><div class="chip-icon" style="background:#d1fae5">💰</div> ₹1.2L earned this month</div>
+          <div class="floating-chip chip2"><div class="chip-icon" style="background:#dbeafe">📥</div> 340 downloads today</div>
+          <div class="floating-chip chip3"><div class="chip-icon" style="background:#fef3c7">⭐</div> 4.8 avg rating</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CATEGORIES -->
+<section class="categories" id="categories">
+  <div class="container">
+    <div class="section-label">Explore by Domain</div>
+    <div style="display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:12px">
+      <h2 class="section-title">Browse <span>Categories</span></h2>
+      <button class="btn btn-outline" onclick="showPage('browse')">View All →</button>
+    </div>
+    <div class="cat-grid">
+      <div class="cat-card reveal" onclick="filterAndBrowse('Web Development')">
+        <div class="cat-icon" style="background:#dbeafe">🌐</div>
+        <div class="cat-name">Web Development</div>
+        <div class="cat-count">1,240 projects</div>
+      </div>
+      <div class="cat-card reveal" onclick="filterAndBrowse('Java')">
+        <div class="cat-icon" style="background:#fef3c7">☕</div>
+        <div class="cat-name">Java</div>
+        <div class="cat-count">890 projects</div>
+      </div>
+      <div class="cat-card reveal" onclick="filterAndBrowse('Python')">
+        <div class="cat-icon" style="background:#d1fae5">🐍</div>
+        <div class="cat-name">Python</div>
+        <div class="cat-count">1,050 projects</div>
+      </div>
+      <div class="cat-card reveal" onclick="filterAndBrowse('AI/ML')">
+        <div class="cat-icon" style="background:#ede9fe">🤖</div>
+        <div class="cat-name">AI / ML</div>
+        <div class="cat-count">620 projects</div>
+      </div>
+      <div class="cat-card reveal" onclick="filterAndBrowse('DBMS')">
+        <div class="cat-icon" style="background:#fce7f3">🗄️</div>
+        <div class="cat-name">DBMS</div>
+        <div class="cat-count">475 projects</div>
+      </div>
+      <div class="cat-card reveal" onclick="filterAndBrowse('Android')">
+        <div class="cat-icon" style="background:#dcfce7">📱</div>
+        <div class="cat-name">Android</div>
+        <div class="cat-count">390 projects</div>
+      </div>
+      <div class="cat-card reveal" onclick="filterAndBrowse('Cloud')">
+        <div class="cat-icon" style="background:#e0f2fe">☁️</div>
+        <div class="cat-name">Cloud / DevOps</div>
+        <div class="cat-count">280 projects</div>
+      </div>
+      <div class="cat-card reveal" onclick="filterAndBrowse('Blockchain')">
+        <div class="cat-icon" style="background:#fef9c3">⛓️</div>
+        <div class="cat-name">Blockchain</div>
+        <div class="cat-count">165 projects</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURED PROJECTS -->
+<section class="projects-section" id="featured">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <div class="section-label">Handpicked for You</div>
+        <h2 class="section-title">Featured & <span>Trending</span> Projects</h2>
+      </div>
+      <button class="btn btn-outline" onclick="showPage('browse')">View All Projects →</button>
+    </div>
+    <div class="filter-tabs">
+      <button class="filter-tab active" onclick="filterProjects(this,'all')">All</button>
+      <button class="filter-tab" onclick="filterProjects(this,'Web Development')">Web Dev</button>
+      <button class="filter-tab" onclick="filterProjects(this,'AI/ML')">AI/ML</button>
+      <button class="filter-tab" onclick="filterProjects(this,'Python')">Python</button>
+      <button class="filter-tab" onclick="filterProjects(this,'Java')">Java</button>
+      <button class="filter-tab" onclick="filterProjects(this,'DBMS')">DBMS</button>
+    </div>
+    <div class="projects-grid" id="projectsGrid"></div>
+  </div>
+</section>
+
+<!-- LEADERBOARD -->
+<section class="leaderboard-section" id="leaderboard">
+  <div class="container">
+    <div class="section-label" style="color:var(--accent)">Hall of Fame</div>
+    <div style="display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:0">
+      <h2 class="section-title" style="color:#fff">Top <span style="color:var(--accent)">Sellers</span> Leaderboard</h2>
+      <span class="badge amber">Updated Daily</span>
+    </div>
+    <div class="leaders-grid" id="leadersGrid"></div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how-section">
+  <div class="container">
+    <div class="section-label">Simple Process</div>
+    <h2 class="section-title" style="margin-bottom:8px">How <span>ProjectMandi</span> Works</h2>
+    <p style="color:var(--gray-500);max-width:500px">Whether you're selling your work or looking to learn from real projects — it's simple.</p>
+    <div class="steps-grid">
+      <div class="step-card reveal">
+        <div class="step-number">01</div>
+        <div class="step-icon">📝</div>
+        <div class="step-title">Create Your Account</div>
+        <div class="step-desc">Sign up as a Buyer or Seller in under 60 seconds. Verify your student email to unlock all features.</div>
+      </div>
+      <div class="step-card reveal">
+        <div class="step-number">02</div>
+        <div class="step-icon">📤</div>
+        <div class="step-title">Upload Your Project</div>
+        <div class="step-desc">Add title, description, tech stack, preview images and set your price. Upload PDF, ZIP or PPT files.</div>
+      </div>
+      <div class="step-card reveal">
+        <div class="step-number">03</div>
+        <div class="step-icon">💳</div>
+        <div class="step-title">Secure Payment</div>
+        <div class="step-desc">Buyers pay via Razorpay. Funds are held securely and released to sellers after successful delivery.</div>
+      </div>
+      <div class="step-card reveal">
+        <div class="step-number">04</div>
+        <div class="step-icon">📥</div>
+        <div class="step-title">Download & Learn</div>
+        <div class="step-desc">Instant download after purchase. Get invoice/receipt and leave a review to help the community.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</div><!-- /home -->
+
+<!-- ============================================================
+     BROWSE PAGE
+============================================================ -->
+<section class="browse-section" id="browse" style="padding-top:100px">
+  <div class="container">
+    <div class="browse-header">
+      <h1>Browse Projects</h1>
+      <p style="opacity:.75;font-size:.95rem">Discover 4,200+ real student projects across all domains</p>
+      <div class="browse-search">
+        <input type="text" id="browseSearch" placeholder="Search by name, tech, or topic…">
+        <button onclick="applyBrowseSearch()">Search</button>
+      </div>
+    </div>
+    <div class="browse-layout">
+      <div class="sidebar">
+        <div class="sidebar-card">
+          <div class="sidebar-title">Category</div>
+          <div class="sidebar-body">
+            <label class="filter-option"><input type="checkbox" onchange="browseFilter()"> Web Development</label>
+            <label class="filter-option"><input type="checkbox" onchange="browseFilter()"> Python</label>
+            <label class="filter-option"><input type="checkbox" onchange="browseFilter()"> Java</label>
+            <label class="filter-option"><input type="checkbox" onchange="browseFilter()"> AI/ML</label>
+            <label class="filter-option"><input type="checkbox" onchange="browseFilter()"> DBMS</label>
+            <label class="filter-option"><input type="checkbox" onchange="browseFilter()"> Android</label>
+            <label class="filter-option"><input type="checkbox" onchange="browseFilter()"> Cloud</label>
+            <label class="filter-option"><input type="checkbox" onchange="browseFilter()"> Blockchain</label>
+          </div>
+        </div>
+        <div class="sidebar-card">
+          <div class="sidebar-title">Price Range</div>
+          <div class="sidebar-body">
+            <div class="price-range" style="margin-bottom:8px">
+              <span>₹0</span><input type="range" min="0" max="1000" value="1000" id="priceRange" oninput="document.getElementById('priceVal').textContent='₹'+this.value"><span id="priceVal">₹1000</span>
+            </div>
+          </div>
+        </div>
+        <div class="sidebar-card">
+          <div class="sidebar-title">Rating</div>
+          <div class="sidebar-body">
+            <label class="filter-option"><input type="radio" name="rating"> ★★★★★ 5.0</label>
+            <label class="filter-option"><input type="radio" name="rating"> ★★★★ 4.0+</label>
+            <label class="filter-option"><input type="radio" name="rating"> ★★★ 3.0+</label>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="filter-tabs" id="browseTabs">
+          <button class="filter-tab active" onclick="browseTabFilter(this,'all')">All</button>
+          <button class="filter-tab" onclick="browseTabFilter(this,'Web Development')">Web Dev</button>
+          <button class="filter-tab" onclick="browseTabFilter(this,'AI/ML')">AI/ML</button>
+          <button class="filter-tab" onclick="browseTabFilter(this,'Python')">Python</button>
+          <button class="filter-tab" onclick="browseTabFilter(this,'Java')">Java</button>
+          <button class="filter-tab" onclick="browseTabFilter(this,'DBMS')">DBMS</button>
+        </div>
+        <div class="projects-grid" id="browseGrid"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     PROJECT DETAIL PAGE
+============================================================ -->
+<section class="detail-section" id="projectDetail" style="padding-top:100px">
+  <div class="container">
+    <div style="margin-bottom:20px">
+      <button class="btn btn-outline" onclick="goBack()" style="padding:8px 18px;font-size:.82rem">← Back</button>
+    </div>
+    <div class="detail-grid" id="detailContent"></div>
+  </div>
+</section>
+
+<!-- ============================================================
+     SELLER DASHBOARD
+============================================================ -->
+<section class="dashboard-section" id="sellerDash" style="padding-top:100px">
+  <div class="container">
+    <div class="dash-header">
+      <div class="dash-welcome">
+        <h2>👋 Welcome back, Rohan!</h2>
+        <p>Here's how your projects are performing today</p>
+      </div>
+      <button class="btn btn-accent" onclick="openModal('uploadModal')">+ Upload Project</button>
+    </div>
+    <div class="dash-kpis">
+      <div class="kpi-card">
+        <div class="kpi-icon" style="background:#dbeafe">💰</div>
+        <div class="kpi-info"><div class="val">₹24,800</div><div class="key">Total Earnings</div></div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-icon" style="background:#d1fae5">📥</div>
+        <div class="kpi-info"><div class="val">1,248</div><div class="key">Total Downloads</div></div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-icon" style="background:#fef3c7">📦</div>
+        <div class="kpi-info"><div class="val">8</div><div class="key">Active Listings</div></div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-icon" style="background:#ede9fe">⭐</div>
+        <div class="kpi-info"><div class="val">4.7</div><div class="key">Avg Rating</div></div>
+      </div>
+    </div>
+    <div class="dash-grid">
+      <div>
+        <div class="dash-card" style="margin-bottom:24px">
+          <div class="dash-card-header">My Projects <button class="btn btn-primary" style="padding:6px 14px;font-size:.78rem" onclick="openModal('uploadModal')">+ New</button></div>
+          <div class="dash-card-body" id="sellerProjects"></div>
+        </div>
+      </div>
+      <div>
+        <div class="dash-card">
+          <div class="dash-card-header">Recent Sales</div>
+          <div class="dash-card-body">
+            <div id="recentSales"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     BUYER DASHBOARD
+============================================================ -->
+<section class="dashboard-section" id="buyerDash" style="padding-top:100px">
+  <div class="container">
+    <div class="dash-header">
+      <div class="dash-welcome">
+        <h2>👋 Welcome back, Priya!</h2>
+        <p>Your learning journey dashboard</p>
+      </div>
+      <button class="btn btn-outline" style="background:rgba(255,255,255,.15);color:#fff;border-color:rgba(255,255,255,.3)" onclick="showPage('browse')">Browse More →</button>
+    </div>
+    <div class="dash-kpis">
+      <div class="kpi-card"><div class="kpi-icon" style="background:#dbeafe">📚</div><div class="kpi-info"><div class="val">12</div><div class="key">Purchased</div></div></div>
+      <div class="kpi-card"><div class="kpi-icon" style="background:#fef3c7">♡</div><div class="kpi-info"><div class="val">8</div><div class="key">Wishlist</div></div></div>
+      <div class="kpi-card"><div class="kpi-icon" style="background:#d1fae5">⭐</div><div class="kpi-info"><div class="val">7</div><div class="key">Reviews Given</div></div></div>
+      <div class="kpi-card"><div class="kpi-icon" style="background:#ede9fe">💳</div><div class="kpi-info"><div class="val">₹4,320</div><div class="key">Total Spent</div></div></div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px">
+      <div class="dash-card">
+        <div class="dash-card-header">My Library</div>
+        <div class="dash-card-body" id="buyerLibrary"></div>
+      </div>
+      <div class="dash-card">
+        <div class="dash-card-header">Wishlist ♡</div>
+        <div class="dash-card-body" id="buyerWishlist"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     FOOTER
+============================================================ -->
+<footer>
+  <div class="container">
+    <div class="footer-disclaimer">
+      <strong>⚠️ Academic Integrity Notice</strong>
+      Projects on ProjectMandi are provided for <strong>learning and reference purposes only</strong>. Submitting purchased projects as your own academic work is a violation of institutional policies. We strongly discourage academic dishonesty.
+    </div>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="logo" href="#" onclick="showPage('home')"><div class="logo-icon">📦</div> ProjectMandi</a>
+        <p style="margin-top:12px">India's premier marketplace for student academic projects. Learn from real projects, earn from your work.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="#" onclick="showPage('browse')">Browse Projects</a></li>
+          <li><a href="#" onclick="filterAndBrowse('AI/ML')">AI/ML Projects</a></li>
+          <li><a href="#" onclick="filterAndBrowse('Web Development')">Web Dev</a></li>
+          <li><a href="#leaderboard">Top Sellers</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Sellers</h4>
+        <ul>
+          <li><a href="#" onclick="openModal('signupModal')">Start Selling</a></li>
+          <li><a href="#" onclick="showPage('sellerDash')">Seller Dashboard</a></li>
+          <li><a href="#">Pricing Guide</a></li>
+          <li><a href="#">Upload Guide</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#">About Us</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms of Service</a></li>
+          <li><a href="#">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 ProjectMandi. All rights reserved.</span>
+      <span>Made with ❤️ for Indian Students</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ============================================================
+     MODALS
+============================================================ -->
+
+<!-- LOGIN -->
+<div class="modal-overlay" id="loginModal" onclick="closeModalOutside(event,'loginModal')">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title">Welcome Back 👋</div>
+      <button class="modal-close" onclick="closeModal('loginModal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="role-tabs">
+        <button class="role-tab active" onclick="switchRole(this,'buyer')">🎓 Buyer</button>
+        <button class="role-tab" onclick="switchRole(this,'seller')">💼 Seller</button>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Email Address</label>
+        <input class="form-input" type="email" placeholder="you@college.edu">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Password</label>
+        <input class="form-input" type="password" placeholder="Enter your password">
+      </div>
+      <button class="btn btn-primary" style="width:100%;justify-content:center" onclick="handleLogin()">Login →</button>
+      <div class="auth-switch">Don't have an account? <a onclick="switchModal('loginModal','signupModal')">Sign Up</a></div>
+    </div>
+  </div>
+</div>
+
+<!-- SIGNUP -->
+<div class="modal-overlay" id="signupModal" onclick="closeModalOutside(event,'signupModal')">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title">Join ProjectMandi 🚀</div>
+      <button class="modal-close" onclick="closeModal('signupModal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="role-tabs">
+        <button class="role-tab active" id="signupBuyer" onclick="switchRole(this,'buyer')">🎓 I'm a Buyer</button>
+        <button class="role-tab" id="signupSeller" onclick="switchRole(this,'seller')">💼 I'm a Seller</button>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label class="form-label">First Name</label><input class="form-input" placeholder="Rahul"></div>
+        <div class="form-group"><label class="form-label">Last Name</label><input class="form-input" placeholder="Sharma"></div>
+      </div>
+      <div class="form-group"><label class="form-label">College Email</label><input class="form-input" type="email" placeholder="rahul@iit.ac.in"></div>
+      <div class="form-group"><label class="form-label">College Name</label><input class="form-input" placeholder="IIT Bombay"></div>
+      <div class="form-group"><label class="form-label">Password</label><input class="form-input" type="password" placeholder="Create a strong password"></div>
+      <button class="btn btn-accent" style="width:100%;justify-content:center" onclick="handleSignup()">Create Account →</button>
+      <div class="auth-switch">Already have an account? <a onclick="switchModal('signupModal','loginModal')">Login</a></div>
+    </div>
+  </div>
+</div>
+
+<!-- UPLOAD PROJECT -->
+<div class="modal-overlay" id="uploadModal" onclick="closeModalOutside(event,'uploadModal')">
+  <div class="modal" style="max-width:580px">
+    <div class="modal-header">
+      <div class="modal-title">Upload Your Project 📤</div>
+      <button class="modal-close" onclick="closeModal('uploadModal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="upload-form">
+        <div class="form-group"><label class="form-label">Project Title</label><input class="form-input" placeholder="e.g. Hospital Management System using Java"></div>
+        <div class="form-row">
+          <div class="form-group"><label class="form-label">Category</label>
+            <select class="form-input"><option>Web Development</option><option>Python</option><option>Java</option><option>AI/ML</option><option>DBMS</option><option>Android</option><option>Cloud</option><option>Blockchain</option></select>
+          </div>
+          <div class="form-group"><label class="form-label">Price (₹)</label><input class="form-input" type="number" placeholder="299"></div>
+        </div>
+        <div class="form-group"><label class="form-label">Tech Stack</label><input class="form-input" placeholder="e.g. React, Node.js, MongoDB"></div>
+        <div class="form-group"><label class="form-label">Description</label><textarea class="form-input" rows="3" placeholder="Describe what this project does, its features, and what buyers will learn…"></textarea></div>
+        <div class="form-group"><label class="form-label">YouTube Demo Link (optional)</label><input class="form-input" placeholder="https://youtube.com/watch?v=..."></div>
+        <div class="form-group">
+          <label class="form-label">Project Files (PDF, ZIP, PPT)</label>
+          <div class="file-drop" onclick="this.querySelector('input').click()" ondragover="this.classList.add('dragover');event.preventDefault()" ondragleave="this.classList.remove('dragover')" ondrop="this.classList.remove('dragover');event.preventDefault()">
+            <div class="drop-icon">📁</div>
+            <div class="drop-text">Drag & drop files here or <strong style="color:var(--blue-500)">browse</strong></div>
+            <div class="drop-hint">PDF, ZIP, PPT up to 100MB</div>
+            <input type="file" accept=".pdf,.zip,.ppt,.pptx" style="display:none" multiple>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Preview Images</label>
+          <div class="file-drop" onclick="this.querySelector('input').click()">
+            <div class="drop-icon">🖼️</div>
+            <div class="drop-text">Upload screenshots or preview images</div>
+            <div class="drop-hint">JPG, PNG up to 5MB each</div>
+            <input type="file" accept="image/*" style="display:none" multiple>
+          </div>
+        </div>
+        <button class="btn btn-accent" style="width:100%;justify-content:center" onclick="handleUpload()">Submit for Review →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PAYMENT MODAL -->
+<div class="modal-overlay" id="paymentModal" onclick="closeModalOutside(event,'paymentModal')">
+  <div class="modal" style="max-width:400px">
+    <div class="modal-header">
+      <div class="modal-title">Complete Purchase 💳</div>
+      <button class="modal-close" onclick="closeModal('paymentModal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div id="paymentSummary"></div>
+      <div class="divider">Secure Payment via Razorpay</div>
+      <div style="background:var(--gray-50);border-radius:12px;padding:16px;margin-bottom:16px;text-align:center">
+        <div style="font-size:2.5rem;margin-bottom:8px">🔐</div>
+        <div style="font-size:.85rem;color:var(--gray-600)">Your payment is secured by <strong>Razorpay</strong>. 256-bit SSL encryption.</div>
+      </div>
+      <div class="form-group"><label class="form-label">Card Number</label><input class="form-input" placeholder="4111 1111 1111 1111"></div>
+      <div class="form-row">
+        <div class="form-group"><label class="form-label">Expiry</label><input class="form-input" placeholder="MM/YY"></div>
+        <div class="form-group"><label class="form-label">CVV</label><input class="form-input" placeholder="•••"></div>
+      </div>
+      <button class="btn btn-accent" style="width:100%;justify-content:center" onclick="handlePayment()">Pay Now →</button>
+      <div class="disclaimer" style="margin-top:12px"><strong>⚠️ Academic Disclaimer</strong>This project is for learning and reference only. Submitting as your own academic work is prohibited.</div>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+/* ───── DATA ───── */
+const projects = [
+  {id:1,title:'E-commerce Full Stack App',cat:'Web Development',tech:['React','Node.js','MongoDB'],price:349,originalPrice:499,rating:4.9,reviews:128,downloads:342,seller:'Rohan S.',college:'IIT Bombay',icon:'🛒',trending:true,desc:'Complete MERN stack e-commerce platform with cart, payment integration, admin panel, and responsive design.'},
+  {id:2,title:'Disease Prediction using ML',cat:'AI/ML',tech:['Python','scikit-learn','Flask'],price:299,originalPrice:399,rating:4.8,reviews:94,downloads:281,seller:'Priya K.',college:'NIT Trichy',icon:'🏥',trending:true,desc:'Machine learning model to predict multiple diseases based on symptoms with a clean Flask web interface.'},
+  {id:3,title:'Student Management System',cat:'Java',tech:['Java','MySQL','Swing'],price:199,originalPrice:299,rating:4.6,reviews:67,downloads:195,seller:'Amit V.',college:'VIT Pune',icon:'📚',trending:false,desc:'Complete Java GUI application for managing student records, attendance, grades with MySQL database backend.'},
+  {id:4,title:'Hospital DB Management',cat:'DBMS',tech:['SQL','PL/SQL','Oracle'],price:179,originalPrice:249,rating:4.5,reviews:45,downloads:134,seller:'Sneha M.',college:'COEP Pune',icon:'🏨',trending:false,desc:'Comprehensive hospital management database with stored procedures, triggers, and detailed ER diagrams.'},
+  {id:5,title:'ChatGPT Clone with React',cat:'Web Development',tech:['React','OpenAI API','TailwindCSS'],price:449,originalPrice:599,rating:4.9,reviews:156,downloads:428,seller:'Dev P.',college:'BITS Pilani',icon:'💬',trending:true,desc:'Fully functional ChatGPT clone with streaming responses, conversation history, and beautiful dark UI.'},
+  {id:6,title:'Face Recognition Attendance',cat:'AI/ML',tech:['Python','OpenCV','DeepFace'],price:399,originalPrice:549,rating:4.7,reviews:112,downloads:315,seller:'Kiran R.',college:'IIT Madras',icon:'📷',trending:true,desc:'Automated attendance system using real-time face recognition with admin dashboard and CSV export.'},
+  {id:7,title:'Twitter Sentiment Analysis',cat:'Python',tech:['Python','NLTK','Pandas','Matplotlib'],price:249,originalPrice:349,rating:4.5,reviews:78,downloads:212,seller:'Ananya B.',college:'IIIT Hyderabad',icon:'📊',trending:false,desc:'Analyze Twitter data sentiment using NLP techniques with visualizations and real-time tweet processing.'},
+  {id:8,title:'Android Expense Tracker',cat:'Android',tech:['Kotlin','Room DB','MPAndroidChart'],price:299,originalPrice:399,rating:4.6,reviews:89,downloads:267,seller:'Suresh L.',college:'NIT Warangal',icon:'📱',trending:false,desc:'Beautiful expense tracking Android app with budget limits, charts, categories, and cloud backup support.'},
+  {id:9,title:'Blockchain Voting System',cat:'Blockchain',tech:['Solidity','Web3.js','React'],price:549,originalPrice:749,rating:4.8,reviews:63,downloads:189,seller:'Maya G.',college:'IIT Delhi',icon:'🗳️',trending:true,desc:'Decentralized voting application on Ethereum with smart contracts, MetaMask integration, and admin panel.'},
+  {id:10,title:'Library Management (PHP)',cat:'Web Development',tech:['PHP','MySQL','Bootstrap'],price:149,originalPrice:199,rating:4.3,reviews:52,downloads:178,seller:'Rahul T.',college:'Pune University',icon:'📖',trending:false,desc:'Full-featured library management system with book issuing, return tracking, fine calculation and member management.'},
+  {id:11,title:'Stock Price Predictor',cat:'Python',tech:['Python','LSTM','Keras','yfinance'],price:329,originalPrice:449,rating:4.7,reviews:98,downloads:287,seller:'Arjun M.',college:'IIIT Bangalore',icon:'📈',trending:true,desc:'Deep learning LSTM model for stock price prediction with live data fetching and interactive charts.'},
+  {id:12,title:'Inventory DBMS with Reports',cat:'DBMS',tech:['MySQL','Python','ReportLab'],price:219,originalPrice:299,rating:4.4,reviews:41,downloads:123,seller:'Nisha P.',college:'Symbiosis Pune',icon:'📦',trending:false,desc:'Complete inventory management database with automated PDF report generation and low-stock alerts.'},
+];
+
+const sellers = [
+  {name:'Dev Patel',college:'BITS Pilani',earnings:'₹82,400',downloads:1840,rating:4.9,icon:'🧑‍💻',rank:1},
+  {name:'Priya K.',college:'NIT Trichy',earnings:'₹61,200',downloads:1420,rating:4.8,icon:'👩‍🔬',rank:2},
+  {name:'Rohan S.',college:'IIT Bombay',earnings:'₹54,800',downloads:1280,rating:4.7,icon:'👨‍💻',rank:3},
+  {name:'Arjun M.',college:'IIIT Bangalore',earnings:'₹41,600',downloads:980,rating:4.7,icon:'🧑‍🎓',rank:4},
+  {name:'Kiran R.',college:'IIT Madras',earnings:'₹38,900',downloads:870,rating:4.7,icon:'👨‍🔬',rank:5},
+];
+
+let currentPage = 'home';
+let prevPage = 'home';
+let currentRole = 'buyer';
+let wishlist = new Set();
+
+/* ───── PAGE ROUTING ───── */
+function showPage(page) {
+  ['home','browse','projectDetail','sellerDash','buyerDash'].forEach(p => {
+    const el = document.getElementById(p);
+    if (!el) return;
+    if (p === 'home') { el.style.display = page === 'home' ? 'block' : 'none'; }
+    else if (el.classList.contains('browse-section') || el.classList.contains('detail-section')) {
+      el.style.display = p === page ? 'block' : 'none';
+    } else if (el.classList.contains('dashboard-section')) {
+      p === page ? el.classList.add('active') : el.classList.remove('active');
+    }
+  });
+  prevPage = currentPage;
+  currentPage = page;
+  window.scrollTo({top:0,behavior:'smooth'});
+  if (page === 'browse') renderBrowse();
+  if (page === 'sellerDash') renderSellerDash();
+  if (page === 'buyerDash') renderBuyerDash();
+}
+
+function goBack() { showPage(prevPage || 'home'); }
+
+/* ───── RENDER PROJECTS (home) ───── */
+function renderProjects(filter = 'all') {
+  const grid = document.getElementById('projectsGrid');
+  const filtered = filter === 'all' ? projects : projects.filter(p => p.cat === filter);
+  grid.innerHTML = filtered.slice(0,6).map(p => projectCardHTML(p, 'home')).join('');
+}
+
+function projectCardHTML(p, context='home') {
+  const wished = wishlist.has(p.id);
+  return `<div class="project-card" onclick="openDetail(${p.id})">
+    <div class="card-image" style="background:${catGradient(p.cat)}">
+      <div class="card-image-bg">${p.icon}</div>
+      <div class="card-badges">
+        ${p.trending?'<span class="trending-badge">🔥 Trending</span>':''}
+        <span class="badge" style="font-size:.65rem">${p.cat}</span>
+      </div>
+      <button class="card-wish" onclick="toggleWish(event,${p.id})" title="Wishlist">${wished?'❤️':'🤍'}</button>
+    </div>
+    <div class="card-body">
+      <div class="card-meta">
+        <span class="card-category">${p.cat}</span>
+        <span class="card-stars"><span>★</span> ${p.rating} (${p.reviews})</span>
+      </div>
+      <div class="card-title">${p.title}</div>
+      <div class="card-desc">${p.desc}</div>
+      <div class="card-tech">${p.tech.map(t=>`<span class="tech-pill">${t}</span>`).join('')}</div>
+      <div class="card-footer">
+        <div class="card-seller"><div class="seller-avatar">${p.seller[0]}</div>${p.seller} · ${p.college}</div>
+        <div class="card-price">₹${p.price}</div>
+      </div>
+    </div>
+    <div class="card-cta">
+      <button class="cta-buy" onclick="event.stopPropagation();buyNow(${p.id})">Buy ₹${p.price}</button>
+      <button class="cta-preview" onclick="event.stopPropagation();openDetail(${p.id})">Preview</button>
+    </div>
+  </div>`;
+}
+
+function catGradient(cat) {
+  const g = {
+    'Web Development':'linear-gradient(135deg,#1e40af,#3b82f6)',
+    'AI/ML':'linear-gradient(135deg,#5b21b6,#8b5cf6)',
+    'Python':'linear-gradient(135deg,#065f46,#10b981)',
+    'Java':'linear-gradient(135deg,#92400e,#f59e0b)',
+    'DBMS':'linear-gradient(135deg,#9d174d,#ec4899)',
+    'Android':'linear-gradient(135deg,#166534,#22c55e)',
+    'Cloud':'linear-gradient(135deg,#0369a1,#0ea5e9)',
+    'Blockchain':'linear-gradient(135deg,#1e3a8a,#6366f1)',
+  };
+  return g[cat] || 'linear-gradient(135deg,#1e40af,#3b82f6)';
+}
+
+/* ───── FILTER TABS ───── */
+function filterProjects(btn, filter) {
+  document.querySelectorAll('#featured .filter-tab').forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+  renderProjects(filter);
+}
+
+function browseTabFilter(btn, filter) {
+  document.querySelectorAll('#browseTabs .filter-tab').forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+  const filtered = filter === 'all' ? projects : projects.filter(p => p.cat === filter);
+  document.getElementById('browseGrid').innerHTML = filtered.map(p => projectCardHTML(p)).join('');
+}
+
+/* ───── LEADERBOARD ───── */
+function renderLeaders() {
+  const rankClass = ['gold','silver','bronze','',''];
+  const rankNum = ['rank-1','rank-2','rank-3','rank-other','rank-other'];
+  document.getElementById('leadersGrid').innerHTML = sellers.map((s,i) => `
+    <div class="leader-card ${rankClass[i]} reveal">
+      <div class="leader-rank ${rankNum[i]}">#${s.rank}</div>
+      <div class="leader-avatar">${s.icon}</div>
+      <div class="leader-name">${s.name}</div>
+      <div class="leader-college">${s.college}</div>
+      <div class="leader-stats">
+        <div class="l-stat"><div class="val">${s.earnings}</div><div class="key">Earned</div></div>
+        <div class="l-stat"><div class="val">${s.downloads}</div><div class="key">Sales</div></div>
+        <div class="l-stat"><div class="val">${s.rating}★</div><div class="key">Rating</div></div>
+      </div>
+    </div>`).join('');
+}
+
+/* ───── BROWSE ───── */
+function renderBrowse() {
+  document.getElementById('browseGrid').innerHTML = projects.map(p => projectCardHTML(p)).join('');
+}
+function applyBrowseSearch() {
+  const q = document.getElementById('browseSearch').value.toLowerCase();
+  const filtered = q ? projects.filter(p => p.title.toLowerCase().includes(q) || p.tech.some(t=>t.toLowerCase().includes(q)) || p.cat.toLowerCase().includes(q)) : projects;
+  document.getElementById('browseGrid').innerHTML = filtered.map(p => projectCardHTML(p)).join('');
+}
+function browseFilter() { /* placeholder */ }
+function filterAndBrowse(cat) { showPage('browse'); setTimeout(()=>{ document.querySelectorAll('#browseTabs .filter-tab').forEach(t=>{if(t.textContent.trim()===cat||t.getAttribute('onclick')?.includes(cat))t.click();}); },100); }
+
+/* ───── DETAIL ───── */
+function openDetail(id) {
+  const p = projects.find(x=>x.id===id);
+  if (!p) return;
+  const saved = wishlist.has(p.id);
+  document.getElementById('detailContent').innerHTML = `
+    <div>
+      <div class="detail-preview" style="background:${catGradient(p.cat)};font-size:6rem">${p.icon}</div>
+      <div class="detail-info">
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px">
+          ${p.trending?'<span class="trending-badge">🔥 Trending</span>':''}
+          <span class="tag tag-blue">${p.cat}</span>
+        </div>
+        <h1>${p.title}</h1>
+        <div class="detail-meta">
+          <span>★ ${p.rating} (${p.reviews} reviews)</span>
+          <span>📥 ${p.downloads} downloads</span>
+          <span>👤 ${p.seller} · ${p.college}</span>
+        </div>
+        <p class="detail-desc">${p.desc}<br><br>This project includes complete source code, documentation, database scripts, and a detailed README. Perfect for understanding real-world implementation patterns.</p>
+        <div class="detail-tech">
+          <h3>Tech Stack</h3>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">${p.tech.map(t=>`<span class="tag tag-blue">${t}</span>`).join('')}</div>
+        </div>
+        <div>
+          <h3 style="font-family:'Syne',sans-serif;font-weight:700;font-size:.9rem;color:var(--gray-700);margin-bottom:12px">Student Reviews</h3>
+          <div class="review-card"><div class="reviewer">★★★★★ Sneha R.</div><div class="review-text">Excellent project! Code is clean, well-documented, and I learned so much from studying the architecture.</div></div>
+          <div class="review-card"><div class="reviewer">★★★★★ Aman K.</div><div class="review-text">Great reference material. The database design is particularly impressive. Worth every rupee.</div></div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="purchase-box">
+        <div class="price">₹${p.price}</div>
+        <div class="original-price">₹${p.originalPrice} <span class="tag tag-green" style="font-size:.7rem">Save ${Math.round((1-p.price/p.originalPrice)*100)}%</span></div>
+        <ul class="purchase-features">
+          <li>Instant download after payment</li>
+          <li>Full source code included</li>
+          <li>Complete documentation</li>
+          <li>Lifetime access</li>
+          <li>Invoice & receipt generated</li>
+        </ul>
+        <button class="btn btn-accent" style="width:100%;justify-content:center;margin-bottom:10px" onclick="buyNow(${p.id})">Buy Now – ₹${p.price}</button>
+        <button class="btn btn-outline" style="width:100%;justify-content:center" onclick="toggleWishFromDetail(${p.id})">
+          ${saved?'❤️ Saved to Wishlist':'♡ Add to Wishlist'}
+        </button>
+        <div class="disclaimer"><strong>⚠️ Academic Disclaimer</strong>For learning and reference only. Misuse for academic submission is discouraged.</div>
+      </div>
+    </div>`;
+  prevPage = currentPage;
+  showPage('projectDetail');
+}
+
+function toggleWishFromDetail(id) {
+  toggleWish(null, id);
+  openDetail(id);
+}
+
+/* ───── SELLER DASHBOARD ───── */
+function renderSellerDash() {
+  const myProjects = projects.slice(0,4);
+  document.getElementById('sellerProjects').innerHTML = myProjects.map(p=>`
+    <div style="display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--gray-100)">
+      <div style="font-size:1.5rem">${p.icon}</div>
+      <div style="flex:1">
+        <div style="font-weight:600;font-size:.88rem;color:var(--gray-900)">${p.title}</div>
+        <div style="font-size:.75rem;color:var(--gray-400)">${p.downloads} downloads · ${p.rating}★</div>
+      </div>
+      <div style="text-align:right"><div style="font-family:'Syne',sans-serif;font-weight:700;color:var(--blue-600)">₹${(p.price*Math.floor(p.downloads*.3)).toLocaleString('en-IN')}</div><div style="font-size:.72rem;color:var(--gray-400)">earned</div></div>
+    </div>`).join('');
+  document.getElementById('recentSales').innerHTML = [
+    {buyer:'Priya S.',project:'E-commerce App',time:'2h ago',amt:349},
+    {buyer:'Aman K.',project:'ML Disease Pred',time:'5h ago',amt:299},
+    {buyer:'Ravi M.',project:'ChatGPT Clone',time:'1d ago',amt:449},
+    {buyer:'Nisha P.',project:'Stock Predictor',time:'1d ago',amt:329},
+  ].map(s=>`<div style="display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--gray-100)">
+    <div class="seller-avatar" style="width:36px;height:36px;font-size:.85rem">${s.buyer[0]}</div>
+    <div style="flex:1"><div style="font-weight:600;font-size:.85rem">${s.buyer}</div><div style="font-size:.75rem;color:var(--gray-400)">${s.project} · ${s.time}</div></div>
+    <div style="font-family:'Syne',sans-serif;font-weight:700;color:var(--accent2)">+₹${s.amt}</div>
+  </div>`).join('');
+}
+
+/* ───── BUYER DASHBOARD ───── */
+function renderBuyerDash() {
+  const bought = projects.slice(0,4);
+  document.getElementById('buyerLibrary').innerHTML = bought.map(p=>`
+    <div style="display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--gray-100)">
+      <div style="font-size:1.4rem">${p.icon}</div>
+      <div style="flex:1"><div style="font-weight:600;font-size:.85rem">${p.title}</div><div style="font-size:.72rem;color:var(--gray-400)">${p.cat}</div></div>
+      <button class="btn btn-outline" style="padding:5px 12px;font-size:.72rem">↓ Download</button>
+    </div>`).join('');
+  document.getElementById('buyerWishlist').innerHTML = projects.slice(4,8).map(p=>`
+    <div style="display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--gray-100)">
+      <div style="font-size:1.4rem">${p.icon}</div>
+      <div style="flex:1"><div style="font-weight:600;font-size:.85rem">${p.title}</div><div style="font-size:.72rem;color:var(--gray-400)">₹${p.price}</div></div>
+      <button class="btn btn-accent" style="padding:5px 12px;font-size:.72rem" onclick="buyNow(${p.id})">Buy</button>
+    </div>`).join('');
+}
+
+/* ───── INTERACTIONS ───── */
+function toggleWish(event, id) {
+  if (event) event.stopPropagation();
+  wishlist.has(id) ? wishlist.delete(id) : wishlist.add(id);
+  showToast(wishlist.has(id)?'❤️ Added to wishlist':'Removed from wishlist','success');
+  renderProjects();
+  if (document.getElementById('browseGrid').children.length) renderBrowse();
+}
+
+function buyNow(id) {
+  const p = projects.find(x=>x.id===id);
+  document.getElementById('paymentSummary').innerHTML = `
+    <div style="background:var(--gray-50);border-radius:12px;padding:16px;margin-bottom:16px">
+      <div style="font-size:1.8rem;text-align:center;margin-bottom:8px">${p.icon}</div>
+      <div style="font-weight:700;text-align:center;margin-bottom:4px">${p.title}</div>
+      <div style="text-align:center;font-size:.85rem;color:var(--gray-400);margin-bottom:12px">${p.cat} · ${p.seller}</div>
+      <div style="display:flex;justify-content:space-between;font-size:.85rem;color:var(--gray-600);padding:6px 0;border-top:1px solid var(--gray-200)"><span>Project Price</span><span>₹${p.price}</span></div>
+      <div style="display:flex;justify-content:space-between;font-size:.85rem;color:var(--gray-600);padding:6px 0"><span>Platform Fee</span><span>₹0</span></div>
+      <div style="display:flex;justify-content:space-between;font-weight:700;font-size:1rem;padding:8px 0;border-top:2px solid var(--gray-200)"><span>Total</span><span style="color:var(--blue-600)">₹${p.price}</span></div>
+    </div>`;
+  openModal('paymentModal');
+}
+
+function handlePayment() {
+  closeModal('paymentModal');
+  setTimeout(()=>showToast('✅ Payment successful! Downloading your project…','success'),400);
+}
+
+function doSearch() {
+  const q = document.getElementById('heroSearch').value.trim();
+  showPage('browse');
+  setTimeout(()=>{ document.getElementById('browseSearch').value=q; applyBrowseSearch(); },200);
+}
+
+/* ───── MODAL HELPERS ───── */
+function openModal(id) { document.getElementById(id).classList.add('active'); document.body.style.overflow='hidden'; }
+function closeModal(id) { document.getElementById(id).classList.remove('active'); document.body.style.overflow=''; }
+function closeModalOutside(e, id) { if(e.target.id===id) closeModal(id); }
+function switchModal(closeId, openId) { closeModal(closeId); setTimeout(()=>openModal(openId),200); }
+function switchRole(btn, role) {
+  currentRole = role;
+  btn.closest('.role-tabs').querySelectorAll('.role-tab').forEach(t=>t.classList.remove('active'));
+  btn.classList.add('active');
+}
+
+function handleLogin() {
+  closeModal('loginModal');
+  showToast('👋 Welcome back!','success');
+  if(currentRole==='seller') setTimeout(()=>showPage('sellerDash'),600);
+  else setTimeout(()=>showPage('buyerDash'),600);
+}
+
+function handleSignup() {
+  closeModal('signupModal');
+  showToast('🎉 Account created! Welcome to ProjectMandi!','success');
+  if(currentRole==='seller') setTimeout(()=>showPage('sellerDash'),600);
+  else setTimeout(()=>showPage('buyerDash'),600);
+}
+
+function handleUpload() {
+  closeModal('uploadModal');
+  showToast('📤 Project submitted for review! We\'ll notify you shortly.','success');
+}
+
+/* ───── TOAST ───── */
+let toastTimer;
+function showToast(msg, type='') {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.className = `toast ${type} show`;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=>{ t.className='toast'; },3200);
+}
+
+/* ───── NAV ───── */
+window.addEventListener('scroll', ()=>{
+  document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 40);
+});
+
+function openMobile() { document.getElementById('mobileMenu').classList.add('open'); document.body.style.overflow='hidden'; }
+function closeMobile() { document.getElementById('mobileMenu').classList.remove('open'); document.body.style.overflow=''; }
+
+/* ───── REVEAL OBSERVER ───── */
+const obs = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('visible'); obs.unobserve(e.target); } });
+},{threshold:.12});
+function observeReveal() { document.querySelectorAll('.reveal').forEach(el=>obs.observe(el)); }
+
+/* ───── INIT ───── */
+function init() {
+  renderProjects();
+  renderLeaders();
+  // Init home visible
+  document.getElementById('home').style.display='block';
+  ['browse','projectDetail'].forEach(id=>{
+    const el=document.getElementById(id);
+    if(el){el.style.display='none';}
+  });
+  document.querySelectorAll('.dashboard-section').forEach(el=>el.classList.remove('active'));
+  setTimeout(observeReveal,200);
+}
+init();
+
+/* ───── HERO RESPONSIVE ───── */
+function checkHeroLayout() {
+  const inner = document.querySelector('.hero-inner');
+  if(!inner) return;
+  if(window.innerWidth<900){ inner.style.gridTemplateColumns='1fr'; document.querySelector('.hero-visual').style.display='none'; }
+  else { inner.style.gridTemplateColumns='1.1fr .9fr'; document.querySelector('.hero-visual').style.display='block'; }
+}
+window.addEventListener('resize', checkHeroLayout);
+checkHeroLayout();
+</script>
+</body>
+</html>
